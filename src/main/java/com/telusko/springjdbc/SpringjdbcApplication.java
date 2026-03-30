@@ -14,6 +14,9 @@ public class SpringjdbcApplication {
     public static void main(String[] args) {
         ApplicationContext context= SpringApplication.run(SpringjdbcApplication.class, args);
         Student s=context.getBean(Student.class);
+        s.setRollno(105);
+        s.setName("Charan");
+        s.setMarks(95);
         StudentService service=context.getBean(StudentService.class);
         service.addStudent(s);
         List<Student> students=service.getStudents();
